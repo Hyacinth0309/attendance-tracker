@@ -1,0 +1,554 @@
+/* src/App.css */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+  background-color: #f4f7f6;
+  color: #333;
+}
+
+/* Theme toggle button */
+.theme-toggle {
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.06);
+  padding: 8px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+/* Dark mode overrides (applies when documentElement has class 'dark') */
+.dark body {
+  background-color: #0b1220;
+  color: #e6eef8;
+}
+.dark .sidebar {
+  background-color: #071025;
+  color: #cbd5e0;
+}
+.dark .sidebar-header p {
+  color: #a0aec0;
+}
+.dark .sidebar-header h2 span {
+  color: #63b3ed;
+}
+.dark .main-content {
+  background-color: #061226;
+}
+.dark .card,
+.dark .modal-content,
+.dark .qr-container,
+.dark .section-card {
+  background-color: #071226;
+  border-color: #1f2937;
+  color: #e6eef8;
+}
+.dark .form-group input {
+  background-color: #071226;
+  border-color: #334155;
+  color: #e6eef8;
+}
+.dark .top-header {
+  background-color: #071226;
+  border-bottom-color: #1f2937;
+}
+.dark .records-table th, .dark .records-table td {
+  border-color: #1f2937;
+  color: #e6eef8;
+}
+.dark .btn-save { background-color: #1f2937; }
+.dark .btn-delete { background-color: #9b2c2c; }
+.dark .btn-edit { background-color: #d69e2e; color: #1f2937; }
+
+/* Accessibility improvements for dark mode: better contrast, clearer inputs */
+.card, .form-group input, .btn-save, .btn-view, .modal-content, .qr-container {
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.dark .card,
+.dark .modal-content,
+.dark .qr-container,
+.dark .section-card {
+  /* slightly lighter than page background so forms stand out */
+  background-color: #0b1724;
+  border-color: #22303b;
+  color: #e6eef8;
+}
+
+.dark .form-group input,
+.dark select,
+.dark textarea {
+  background-color: #071226;
+  border: 1px solid #2b3946;
+  color: #e6eef8;
+}
+
+.dark .form-group input::placeholder,
+.dark textarea::placeholder {
+  color: #94a3b8;
+  opacity: 1;
+}
+
+.dark .form-group input:focus,
+.dark select:focus,
+.dark textarea:focus {
+  background-color: #0b1724;
+  border-color: #63b3ed;
+  box-shadow: 0 0 0 4px rgba(99,179,237,0.08);
+  color: #e6eef8;
+  outline: none;
+}
+
+.dark select {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+}
+
+.dark .btn-save { background-color: #2b6cb0; }
+.dark .btn-save:hover { background-color: #2563a6; }
+
+.theme-toggle { transition: background-color 0.15s, border-color 0.15s, transform 0.12s; }
+.dark .theme-toggle { border-color: rgba(255,255,255,0.14); background-color: rgba(255,255,255,0.02); }
+
+/* Make table rows more readable in dark mode */
+.dark .records-table tr:hover { background-color: rgba(255,255,255,0.02); }
+
+
+/* DASHBOARD LAYOUT */
+.dashboard {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+}
+
+/* SIDEBAR */
+.sidebar {
+  width: 260px;
+  background-color: #1a202c;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 4px 0 10px rgba(0, 0, 0, 0.1);
+  z-index: 10;
+}
+
+.sidebar-header {
+  padding: 24px;
+  text-align: center;
+  border-bottom: 1px solid #2d3748;
+}
+
+.sidebar-header h2 {
+  font-size: 24px;
+  letter-spacing: 1px;
+}
+
+.sidebar-header h2 span {
+  color: #4299e1;
+}
+
+.sidebar-header p {
+  font-size: 12px;
+  color: #a0aec0;
+  margin-top: 4px;
+}
+
+.sidebar-menu {
+  list-style: none;
+  padding: 20px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sidebar-menu li {
+  padding: 14px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  color: #e2e8f0;
+}
+
+.sidebar-menu li:hover {
+  background-color: #2d3748;
+}
+
+.sidebar-menu li.active {
+  background-color: #3182ce;
+  color: #fff;
+  box-shadow: 0 4px 6px rgba(49, 130, 206, 0.3);
+}
+
+/* MAIN CONTENT */
+.main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background-color: #f7fafc;
+  overflow-y: auto;
+}
+
+.top-header {
+  background-color: #ffffff;
+  padding: 20px 32px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.top-header h1 {
+  font-size: 20px;
+  color: #2d3748;
+}
+
+/* CARDS LAYOUT */
+.content-layout {
+  display: flex;
+  padding: 32px;
+  gap: 24px;
+  align-items: flex-start;
+}
+
+.card {
+  background-color: #ffffff;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.02), 0 1px 3px rgba(0,0,0,0.05);
+  border: 1px solid #e2e8f0;
+}
+
+.card h3 {
+  font-size: 18px;
+  color: #2d3748;
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+/* FORM STYLES */
+.form-card {
+  flex: 1;
+}
+
+.form-group {
+  margin-bottom: 16px;
+  display: flex;
+  flex-direction: column;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.form-group label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #4a5568;
+  margin-bottom: 6px;
+}
+
+.form-group input {
+  padding: 12px;
+  border: 1px solid #cbd5e0;
+  border-radius: 8px;
+  font-size: 15px;
+  background-color: #f8fafc;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.form-group input:focus {
+  border-color: #3182ce;
+  background-color: #ffffff;
+  box-shadow: 0 0 0 3px rgba(49, 130, 206, 0.1);
+}
+
+.btn-save {
+  width: 100%;
+  padding: 14px;
+  background-color: #2d3748;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: background-color 0.2s;
+}
+
+.btn-save:hover {
+  background-color: #1a202c;
+}
+
+/* QR CARD STYLES */
+.qr-card {
+  width: 320px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.qr-container {
+  background-color: #f8fafc;
+  padding: 16px;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  margin-bottom: 16px;
+  display: inline-block;
+}
+
+.student-name {
+  font-size: 18px;
+  color: #2d3748;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.student-id-display {
+  font-family: monospace;
+  color: #718096;
+  font-size: 14px;
+  margin-bottom: 24px;
+}
+
+.btn-download {
+  width: 100%;
+  padding: 12px;
+  background-color: #3182ce;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.btn-download:hover:not(:disabled) {
+  background-color: #2b6cb0;
+}
+
+.btn-download:disabled {
+  background-color: #a0aec0;
+  cursor: not-allowed;
+}
+
+/* MODAL & TABLE STYLES PARA SA RECORDS */
+.records-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 16px;
+  font-size: 15px;
+}
+
+.records-table th, .records-table td {
+  border: 1px solid #e2e8f0;
+  padding: 14px;
+  text-align: left;
+}
+
+.records-table th {
+  background-color: #edf2f7;
+  color: #4a5568;
+  font-weight: 600;
+}
+
+.records-table tr:hover {
+  background-color: #f8fafc;
+}
+
+.btn-view {
+  background-color: #3182ce;
+  color: white;
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  transition: 0.2s;
+}
+
+.btn-view:hover {
+  background-color: #2b6cb0;
+}
+
+/* POP-UP (MODAL) BACKGROUND */
+.modal-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 50;
+  backdrop-filter: blur(2px);
+}
+
+/* POP-UP BOX */
+.modal-content {
+  background-color: white;
+  padding: 32px;
+  border-radius: 16px;
+  text-align: center;
+  width: 340px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+.btn-close {
+  background-color: #e2e8f0;
+  color: #4a5568;
+  padding: 10px 16px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  margin-top: 12px;
+  width: 100%;
+  transition: 0.2s;
+}
+
+.btn-close:hover {
+  background-color: #cbd5e0;
+}
+
+/* SECTION CARDS STYLES */
+.sections-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.section-card {
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 24px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+}
+
+.section-card:hover {
+  border-color: #3182ce;
+  background-color: #ebf8ff;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 6px rgba(49, 130, 206, 0.1);
+}
+
+.section-card h2 {
+  color: #2d3748;
+  font-size: 20px;
+  margin-bottom: 4px;
+}
+
+.section-card p {
+  color: #718096;
+  font-size: 13px;
+}
+
+.btn-back {
+  background-color: #e2e8f0;
+  color: #4a5568;
+  padding: 8px 16px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 16px;
+  transition: 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-back:hover {
+  background-color: #cbd5e0;
+}
+
+/* DELETE BUTTONS STYLES */
+.btn-delete {
+  background-color: #e53e3e;
+  color: white;
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  margin-left: 8px;
+  transition: 0.2s;
+}
+
+.btn-delete:hover {
+  background-color: #c53030;
+}
+
+.btn-delete-section {
+  background-color: #fed7d7;
+  color: #c53030;
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: bold;
+  margin-top: 12px;
+  transition: 0.2s;
+  width: 100%;
+}
+
+.btn-delete-section:hover {
+  background-color: #feb2b2;
+}
+
+/* EDIT BUTTON STYLE */
+.btn-edit {
+  background-color: #ecc94b;
+  color: #744210;
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  margin-left: 8px;
+  transition: 0.2s;
+}
+
+.btn-edit:hover {
+  background-color: #d69e2e;
+}
+
+/* EDIT SECTION BUTTON */
+.btn-edit-section {
+  background-color: #fefcbf;
+  color: #744210;
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: bold;
+  margin-top: 12px;
+  margin-bottom: 8px;
+  transition: 0.2s;
+  width: 100%;
+}
+
+.btn-edit-section:hover {
+  background-color: #fef08a;
+}
